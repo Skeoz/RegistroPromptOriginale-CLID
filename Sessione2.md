@@ -1,0 +1,186 @@
+# Sessione 04/11/2026 16:24 — Dati nuovi nel modulo libro
+
+- **ID sessione:** `5f00e885-f44e-442d-a994-508f03f503fc`
+- **Durata:** 16:24 → 16:48 (23 min)
+- **Prompt:** 2
+- **Modello:** claude-opus-5-5
+- **Token totali:** 8.672.088 (input 90, cache write 230.587, cache read 8.367.869, output 73.542)
+
+| # | Ora | Durata | Modello | Input | Cache write | Cache read | Output | Totale |
+|---|-----|--------|---------|------:|------------:|-----------:|-------:|-------:|
+| 1 | 16:24:28 | 946s | claude-opus-5-5 | 82 | 223.282 | 7.598.729 | 69.322 | 7.891.415 |
+| 2 | 16:47:23 | 43s | claude-opus-5-5 | 8 | 7.305 | 769.140 | 4.220 | 780.673 |
+
+## Prompt 1 — 16:24:28 · claude-opus-5-5
+
+```text
+<pasted_content id="8ffb">
+Ci sono altre modifiche da fare. I requisiti sono cambiati (RF-13, RF-14, RF-15, RF-26 e RF-27), quindi rileggili bene prima di cominciare.
+
+1. Dati nuovi durante l'inserimento di un libro: mentre inserisce o modifica un libro, il contributore deve poter aggiungere anche un editore, un donatore o una locazione che non sono ancora presenti, senza uscire dal modulo del libro, come succede già con «+ Nuovo autore». Il dato nuovo deve essere corretto come quando lo si inserisce da «Gestione Dati»; se ne esiste già uno con un nome simile, l'applicazione lo deve segnalare e chiedere se proseguire. Il dato nuovo diventa l'editore, il donatore o la locazione del libro e fa parte della stessa richiesta del libro: viene inserito solo se l'amministratore approva la richiesta.
+
+2. Avviso per le locazioni: quando si inserisce una locazione o se ne cambia il nome da «Gestione Dati», se ne esiste già un'altra con un nome simile l'applicazione lo deve segnalare e chiedere se proseguire, come succede già per editori e donatori.
+
+Le schermate devono restare essenziali come per «+ Nuovo autore»: niente testi di spiegazione in più.
+
+Applica le modifiche.
+</pasted_content id="8ffb">
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\.claude\projects\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\memory\MEMORY.md` (+1 / -1 righe)
+- `C:\Users\andre\.claude\projects\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\memory\clid-implementazione.md` (+1 / -1 righe)
+- `codice\clid\books.py` (+140 / -74 righe)
+- `codice\clid\entities.py` (+12 / -8 righe)
+- `codice\clid\static\app.js` (+55 / -36 righe)
+- `codice\clid\templates\book_form.html` (+43 / -33 righe)
+- `codice\clid\templates\macros.html` (+27 / -1 righe)
+- `codice\clid\views\books.py` (+31 / -13 righe)
+- `codice\clid\views\data.py` (+11 / -15 righe)
+- `codice\tests\test_books.py` (+134 / -11 righe)
+- `codice\tests\test_browser.py` (+84 / -2 righe)
+- `codice\tests\test_data.py` (+26 / -6 righe)
+- `codice\tests\test_security.py` (+9 / -2 righe)
+- `documentazione\stato-sviluppo.md` (+4 / -4 righe)
+- `documentazione\test-accettazione.md` (+48 / -6 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Comincio rileggendo i requisiti cambiati, la memoria del progetto e il codice esistente.
+
+Ora leggo i test di accettazione esistenti per RF-13…RF-15, RF-26, RF-27.
+
+Ho il quadro completo. Prima di cambiare il codice controllo che i test attuali passino tutti (punto di partenza).
+
+La situazione di partenza è buona: 191 test superati. Ora, come da regola 4, scrivo prima i test di accettazione per i requisiti cambiati.
+
+Ora il codice. Inizio da `entities.py`: le parole degli avvisi per i nomi simili (ora anche per le locazioni) e quelle dei dati nuovi.
+
+Ora `books.py`: editore, donatore e locazione di un libro possono essere, come gli autori, l'id di un dato presente oppure i dati di uno nuovo.
+
+Ora la validazione e il salvataggio.
+
+Ora le pagine (`views/books.py`): il controllo dei dati nuovi scritti nelle finestre.
+
+Ora il modulo del libro: i bottoni sotto editore, locazione e donatore e le tre finestre (solo titolo, nome e bottoni, senza testi di spiegazione).
+
+Ora le due macro in `macros.html`.
+
+Ora il JavaScript: la funzione della finestra «Nuovo autore» diventa una sola per tutti e quattro i dati nuovi.
+
+Ora i test automatici. Prima aggiorno quelli esistenti che cambiano con il nuovo comportamento (la risposta della finestra si chiama ora `option`; RF-26 ora chiede l'avviso per i nomi simili).
+
+Ora aggiungo i nuovi test RF-15.6…RF-15.10 in `test_books.py`.
+
+Aggiungo il controllo di sicurezza: un nome nuovo con codice HTML non deve diventare codice nella pagina.
+
+Ora il test nel browser vero (Edge, Chrome, Firefox) per le tre finestre.
+
+Ora eseguo i test (prima quelli senza browser).
+
+Tutti i test passano (201). Controllo anche a occhio l'aspetto del modulo e di una finestra, con uno screenshot.
+
+L'aspetto è coerente con «+ Nuovo autore». Ora rileggo tutte le modifiche cercando errori e problemi di sicurezza (regola 6).
+
+Aggiorno gli esiti dei nuovi test (tutti superati) e lo stato dello sviluppo.
+
+Ultimo giro completo di tutti i test, insieme.
+
+Tutti i 201 test passano. Aggiorno la memoria del progetto con lo stato attuale.
+
+Ho applicato le due modifiche. Tutti i 201 test automatici passano: i 191 di prima e 10 nuovi, che comprendono anche quelli nei browser Edge, Chrome e Firefox.
+
+## Cosa ho fatto
+
+**1. Editore, locazione e donatore nuovi durante l'inserimento o la modifica di un libro** (RF-13, RF-14, RF-15)
+- Nel modulo del libro, sotto i campi Editore, Locazione e Donatore, ci sono ora i bottoni «+ Nuovo editore», «+ Nuova locazione» e «+ Nuovo donatore». Come per «+ Nuovo autore», sotto i bottoni non c'è nessun testo di spiegazione.
+- Ogni bottone apre una finestra sopra il modulo con il solo campo «Nome». Il nome viene controllato come in «Gestione Dati»:
+  - se è vuoto, o se esiste già un dato con lo stesso nome, l'errore compare nella finestra;
+  - se esiste un nome simile, compare l'avviso con «Prosegui».
+- Quando il nome è corretto, la finestra si chiude e il dato è scelto nel suo campo, per esempio «Hoepli · nuovo». Gli altri dati del libro restano come li avevi scritti.
+- Il dato nuovo fa parte della richiesta del libro. In «Le mie richieste» e in «Richieste in attesa» compare come «Hoepli (editore nuovo)». Viene inserito davvero solo quando l'amministratore approva.
+- Se nel frattempo il dato è diventato non corretto, l'approvazione viene rifiutata con un messaggio e la richiesta resta in attesa. Succede per esempio se un'altra richiesta approvata prima ha già inserito un editore con lo stesso nome. È lo stesso comportamento che c'è già per gli autori nuovi.
+
+**2. Avviso per le locazioni** (RF-26, RF-27)
+In «Gestione Dati» → «Locazioni», quando aggiungi una locazione o le cambi nome, compare ora l'avviso se ne esiste già una con un nome simile, come per editori e donatori.
+
+**Una cosa da sapere:** le tre finestre nuove hanno solo titolo, nome e bottoni. La finestra «Nuovo autore» ha ancora la sua frase («Un autore che non è ancora presente…»). Se vuoi tutte le finestre uguali, dimmelo e tolgo anche quella.
+
+## Come provarla
+
+Prima i test automatici:
+```powershell
+cd "C:\Users\andre\OneDrive\Desktop\CollezioneLibri-Tirocinio\codice"
+python -m pytest
+```
+Alla fine deve comparire «201 passed».
+
+Poi la prova a mano, con i dati di esempio:
+```powershell
+cd "C:\Users\andre\OneDrive\Desktop\CollezioneLibri-Tirocinio\codice"
+python initialize.py
+python start.py
+```
+Quando `initialize.py` chiede se caricare i dati di esempio, rispondi `s`. Poi apri http://127.0.0.1:5000 ed entra come `giulia.bianchi` (password `Prova.2026`). In [test-accettazione.md](documentazione/test-accettazione.md) trovi i passi da seguire:
+- **RF-15.6…RF-15.10**: inserimento e modifica di un libro con dati nuovi, errori, nomi simili, approvazione;
+- **RF-26.2** e **RF-27.2**: avviso per le locazioni con un nome simile.
+
+## Cosa manca
+- In [stato-sviluppo.md](documentazione/stato-sviluppo.md) questi requisiti risultano «in corso». Quando mi dici che vanno bene, li segno come accettati.
+- Il sito pubblicato su PythonAnywhere non si aggiorna da solo: per farlo provare alla professoressa va caricato di nuovo il codice, seguendo il README.
+
+</details>
+
+---
+
+## Prompt 2 — 16:47:23 · claude-opus-5-5
+
+```text
+accetto il lavoro
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\.claude\projects\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\memory\MEMORY.md` (+1 / -1 righe)
+- `C:\Users\andre\.claude\projects\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\memory\clid-implementazione.md` (+1 / -1 righe)
+- `documentazione\stato-sviluppo.md` (+14 / -7 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Aggiorno lo stato dello sviluppo: tutti i requisiti risultano ora sviluppati e accettati.
+
+Ho aggiornato [stato-sviluppo.md](documentazione/stato-sviluppo.md): ora tutti i requisiti (RF-01…RF-43, RT-01…RT-04, RNF-01, RNF-02) risultano sviluppati e accettati. Nella sezione «Scelte confermate dall'utente» ho aggiunto due cose decise in questa richiesta:
+- l'editore, la locazione e il donatore nuovi vengono controllati di nuovo quando l'amministratore approva la richiesta;
+- ogni libro può avere al massimo un editore, una locazione e un donatore nuovi.
+
+Ti ricordo che il sito su PythonAnywhere va caricato di nuovo per far provare queste novità alla professoressa. Le istruzioni sono nel README.
+
+## Regole da aggiungere a CLAUDE.md
+
+Come dice la regola 9, ti propongo queste regole per quello che abbiamo imparato. Andrebbero in una nuova sezione in fondo a CLAUDE.md:
+
+```markdown
+## Regole imparate durante lo sviluppo
+12. Schermate essenziali: niente testi di spiegazione sotto campi e bottoni,
+    niente bottoni doppi per cose già raggiungibili; le pagine collegate
+    stanno come schede sotto una sola voce del menu (come «Gestione Dati»).
+13. Coerenza: una funzione nuova simile a una già presente (per esempio
+    «+ Nuovo editore» come «+ Nuovo autore») si realizza allo stesso modo,
+    con lo stesso aspetto, gli stessi messaggi e gli stessi controlli.
+14. Conferme e avvisi: ogni richiesta di conferma e ogni avviso che chiede
+    se proseguire compare in una finestra in primo piano sopra la pagina
+    da cui si arriva; il tasto Esc equivale ad «Annulla».
+15. Moduli: ogni schermata tranne la pagina iniziale ha in alto il bottone
+    «← …» per tornare indietro; i moduli piccoli sono centrati; le caselle
+    di testo non mostrano i suggerimenti del browser; ogni casella della
+    password ha il bottone «Mostra».
+16. Sito pubblicato: alla fine di ogni richiesta Claude ricorda che il sito
+    su PythonAnywhere va aggiornato caricando di nuovo il codice.
+```
+
+Le regole 12 e 13 vengono da questa richiesta: le hai chieste con «niente testi di spiegazione in più» e con «come succede già con «+ Nuovo autore»». Le regole 14 e 15 raccolgono quello che avete chiesto tu e la professoressa dopo le prove; finora erano scritte solo nei miei appunti e non in CLAUDE.md.
+
+Le aggiungo così come sono? Se vuoi, puoi anche togliere o cambiare qualche regola.
+
+</details>
+
+---

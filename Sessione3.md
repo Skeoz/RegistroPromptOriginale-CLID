@@ -1,0 +1,776 @@
+# Sessione 04/11/2026 11:54 — Modifiche interfaccia: password, conferme, PDF
+
+- **ID sessione:** `07191c6c-d223-449c-b61a-e2d46bfb3357`
+- **Durata:** 11:54 → 16:22 (268 min)
+- **Prompt:** 11
+- **Modello:** claude-opus-5-5
+- **Token totali:** 68.701.761 (input 388, cache write 1.123.248, cache read 67.301.230, output 276.895)
+
+| # | Ora | Durata | Modello | Input | Cache write | Cache read | Output | Totale |
+|---|-----|--------|---------|------:|------------:|-----------:|-------:|-------:|
+| 1 | 11:54:22 | 1376s | claude-opus-5-5 | 154 | 258.004 | 14.466.568 | 119.967 | 14.844.693 |
+| 2 | 12:28:02 | 49s | claude-opus-5-5 | 10 | 7.431 | 1.153.930 | 5.181 | 1.166.552 |
+| 3 | 12:46:11 | 1244s | claude-opus-5-5 | 102 | 216.815 | 21.733.078 | 94.373 | 22.044.368 |
+| 4 | 13:23:32 | 292s | claude-opus-5-5 | 32 | 38.322 | 7.922.529 | 19.580 | 7.980.463 |
+| 5 | 13:32:11 | 46s | claude-opus-5-5 | 10 | 7.672 | 2.205.519 | 4.939 | 2.218.140 |
+| 6 | 13:39:05 | 40s | claude-opus-5-5 | 8 | 4.039 | 1.672.636 | 3.684 | 1.680.367 |
+| 7 | 13:40:43 | 84s | claude-opus-5-5 | 18 | 11.332 | 4.526.264 | 7.155 | 4.544.769 |
+| 8 | 16:13:25 | 22s | claude-opus-5-5 | 2 | 546.586 | 27.941 | 2.051 | 576.580 |
+| 9 | 16:15:28 | 146s | claude-opus-5-5 | 32 | 22.886 | 8.778.028 | 13.093 | 8.814.039 |
+| 10 | 16:20:03 | 40s | claude-opus-5-5 | 10 | 4.657 | 2.397.138 | 3.774 | 2.405.579 |
+| 11 | 16:21:54 | 32s | claude-opus-5-5 | 10 | 5.504 | 2.417.599 | 3.098 | 2.426.211 |
+
+## Prompt 1 — 11:54:22 · claude-opus-5-5
+
+```text
+La professoressa ha provato l'applicazione e ha chiesto tre modifiche
+all'interfaccia. 
+
+1. Nei campi password (accesso, cambio password, creazione contributore)
+   ci deve essere un modo per vedere la password che si sta scrivendo.
+2. Le richieste di conferma sono poco visibili: devono comparire come
+   finestra in primo piano (pop-up) sopra la pagina.
+3. L'esportazione in PDF deve essere più bella e leggibile; per esempio
+   non deve mostrare i campi vuoti.
+
+Applica le modifiche.
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\.claude\projects\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\memory\ui-popup-password-pdf.md` (+15 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_templates.py` (+143 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\screens.py` (+73 / -0 righe)
+- `codice\clid\change_requests.py` (+9 / -4 righe)
+- `codice\clid\exporting.py` (+4 / -2 righe)
+- `codice\clid\static\app.js` (+45 / -14 righe)
+- `codice\clid\templates\base.html` (+1 / -1 righe)
+- `codice\clid\templates\requests_admin.html` (+2 / -3 righe)
+- `codice\clid\views\books.py` (+6 / -4 righe)
+- `codice\clid\views\helpers.py` (+8 / -2 righe)
+- `codice\tests\helpers.py` (+3 / -3 righe)
+- `codice\tests\test_browser.py` (+93 / -9 righe)
+- `codice\tests\test_export.py` (+140 / -3 righe)
+- `codice\tests\test_interface.py` (+107 / -7 righe)
+- `codice\tests\test_security.py` (+17 / -10 righe)
+- `documentazione\test-accettazione.md` (+30 / -7 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Inizio esaminando il codice dell'applicazione e la documentazione.
+
+Sto analizzando come funzionano oggi le conferme, i campi password e il PDF; poi scrivo i test di accettazione e applico le modifiche.
+
+Ho trovato tutti i punti da cambiare (9 tipi di conferma, 3 pagine con password, il modulo PDF). Ora leggo lo stile e poi scrivo i test di accettazione.
+
+Il piano è chiaro. Controllo ancora la pagina di dettaglio del libro (per allineare il PDF) e la versione della libreria PDF.
+
+Per controllare a occhio il nuovo PDF installo uno strumento di anteprima in una cartella temporanea (fuori dal progetto).
+
+Mentre si installa, scrivo i test di accettazione (regola 4). Prima vedo quali test esistenti parlano delle conferme.
+
+Ora scrivo i nuovi test di accettazione nel documento.
+
+Lo strumento di anteprima è pronto. Ora scrivo il codice, cominciando dal PDF.
+
+Ora genero un PDF di prova con i dati di esempio e lo guardo.
+
+Il PDF funziona ma occupa troppo spazio (2 libri per pagina). Lo rendo più compatto: i dati brevi due per riga.
+
+Leggibile e compatto (3 libri per pagina). Sistemo due dettagli: l'etichetta lunga «Anni accademici di utilizzo» va a capo ed è giustificata male.
+
+Il PDF ora è chiaro e compatto. Verifico il limite di lunghezza delle note (per i libri molto lunghi) e come pypdf legge il testo, per scrivere i test.
+
+Il PDF è pronto. Passo alle finestre di conferma (pop-up) e al bottone «Mostra» delle password. Guardo prima alcuni test esistenti che riuserò.
+
+Ora modifico i modelli delle pagine: prima i pezzi comuni (finestra in primo piano e casella password).
+
+Ora le quattro pagine con le password.
+
+Ora la pagina base (finestra per le conferme delle eliminazioni e simili), le pagine delle richieste e l'importazione.
+
+The shell didn't accept the script; I'll save it to a file and run it from there.
+
+Ora la parte Python: il pezzo che mostra la conferma sopra la pagina di provenienza, e le sei operazioni che lo usano.
+
+Ora il JavaScript (apre la finestra, tasto Esc, bottone «Mostra») e lo stile.
+
+Prima esecuzione dei test esistenti per vedere cosa si è rotto con le modifiche.
+
+Fallisce come previsto (il vecchio test voleva anche i campi vuoti). Aggiorno i test del PDF e aggiungo quelli nuovi (UI-6).
+
+Scrivo direttamente il file dei test del PDF, è più semplice.
+
+L'ordine predefinito è per titolo; nel test uso l'ordine per anno.
+
+Tre test da aggiornare, tutti per motivi attesi (la conferma ora è sopra la pagina di provenienza, e la domanda di rifiuto nomina la richiesta). Li aggiorno.
+
+Tutti i test (esclusi quelli nel browser) passano. Ora scrivo i nuovi test automatici per UI-4 e UI-5. Controllo alcuni testi delle pagine che userò.
+
+Aggiungo i due test di interfaccia (UI-4 e UI-5) che controllano tutte le pagine.
+
+I test di interfaccia passano. Ora i test nel browser vero (Edge, Chrome, Firefox): aggiorno quello esistente e aggiungo UI-4 e UI-5.
+
+Tutti i 18 test nel browser passano (6 test × Edge, Chrome, Firefox). Ora faccio degli screenshot per controllare a occhio come appaiono le finestre e il bottone «Mostra».
+
+Le finestre e il bottone «Mostra» appaiono come previsto. Controllo anche la versione per telefono e la finestra «Attenzione».
+
+Il test passa. Lo rendo più leggibile (evito virgolette annidate).
+
+Il codice è coerente. Controllo la lunghezza delle righe nei file modificati (lo stile del progetto sta entro 120 caratteri).
+
+Sistemo le ultime due righe lunghe nei test e riguardo l'anteprima del PDF.
+
+Tutti i 178 test passano (compresi quelli in Edge, Chrome e Firefox, nessuno saltato). Aggiorno gli ultimi dettagli nel documento dei test di accettazione.
+
+Tutto passa. Salvo in memoria le nuove regole dell'interfaccia chieste dalla professoressa, così le seguirò anche nelle prossime sessioni.
+
+Ho fatto le tre modifiche che ha chiesto la professoressa. Tutti i test automatici passano: 178, compresi quelli che girano in Edge, Chrome e Firefox, e nessuno è stato saltato.
+
+## Cosa ho fatto
+
+**1. Vedere la password che si scrive.** Accanto a ogni casella della password c'è ora un bottone **«Mostra»**. Se lo premi, la password si legge e il bottone diventa **«Nascondi»**; se lo premi di nuovo, la password torna a puntini. Il bottone c'è in queste pagine:
+- «Accedi»;
+- «Il mio account», in tutte e tre le caselle;
+- «Nuovo contributore»;
+- «Reimposta password». Questa non era nell'elenco della professoressa, ma ha anche lei una casella della password.
+
+**2. Richieste di conferma in primo piano.** Ogni domanda prima di un'operazione compare in una finestra al centro dello schermo, sopra la pagina da cui arrivi. La pagina resta visibile, ma più scura, e non si può usare finché non rispondi. Vale anche per gli avvisi «Possibile duplicato» e «Esiste già un … simile», per il rifiuto di una richiesta (con il messaggio per il contributore dentro la finestra) e per l'importazione da Excel.
+- Il tasto **Esc** equivale ad «Annulla», e i dati già scritti nel modulo restano.
+- I messaggi verdi (operazione riuscita) e rossi (errore) restano in alto nella pagina, come prima.
+
+**3. PDF più bello e leggibile.**
+- I dati vuoti non compaiono più (prima c'era il trattino «—»).
+- Ogni libro ha il titolo in evidenza e, sotto, gli autori, l'editore e l'anno. Poi c'è una tabella a righe alternate, con i dati brevi due per riga.
+- Un libro non viene mai diviso tra due pagine.
+- In ogni pagina c'è un'intestazione con il nome dell'applicazione e in fondo «Pagina N di M».
+- Con i dati di esempio il catalogo intero passa da 7 a 5 pagine.
+
+**Requisiti e test:** le modifiche riguardano RF-11 e tutte le richieste di conferma (per esempio RF-12, RF-14, RF-29, RF-32, RF-33, RF-34, RF-37). In `documentazione/test-accettazione.md` ho aggiunto i test **UI-4, UI-5 e UI-6** e ho aggiornato RF-11.1, RF-12.2 e UI-2.
+
+## Come provarla
+
+**Test automatici**, nel terminale di VS Code:
+```powershell
+cd codice
+python -m pytest
+```
+Alla fine deve comparire «178 passed».
+
+**Test a mano:**
+```powershell
+cd codice
+python initialize.py
+python start.py
+```
+Rispondi `s` ai dati di esempio e apri http://127.0.0.1:5000. Poi segui le azioni dei test UI-4, UI-5 e UI-6.
+
+## Cosa resta da fare
+
+- **Sito pubblicato:** il sito su PythonAnywhere ha ancora la versione vecchia. Perché la professoressa veda le modifiche, va caricato il nuovo codice come spiega il README: rifai lo zip, caricalo, nella console `unzip -o CLID-codice.zip`, poi **Reload**. Il database resta com'è.
+- **Mockup:** il file LEGGIMI.md dei mockup dice ancora che le richieste di conferma compaiono «in un riquadro colorato sotto l'intestazione». L'applicazione ora è diversa apposta, su richiesta della professoressa. Non ho toccato quel file, perché i documenti in `Input/` non si modificano.
+- **Quando accetti il lavoro:** aggiorno `documentazione/stato-sviluppo.md` e ti propongo le regole da aggiungere a CLAUDE.md.
+
+</details>
+
+---
+
+## Prompt 2 — 12:28:02 · claude-opus-5-5
+
+```text
+Accetto il lavoro.
+```
+
+**File modificati da Claude:**
+- `documentazione\stato-sviluppo.md` (+32 / -8 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Aggiorno lo stato dello sviluppo (regola 9).
+
+Aggiorno anche le mie note: il test SRV-1 risulta ormai superato e le tre modifiche sono accettate.
+
+Ho aggiornato `documentazione/stato-sviluppo.md`:
+- le tre modifiche chieste dalla professoressa (test UI-4, UI-5, UI-6) sono tra le richieste sull'interfaccia accettate;
+- ho scritto che le finestre di conferma sono diverse dai mockup apposta;
+- c'è una nuova sezione «Pubblicazione» con il sito su PythonAnywhere (test SRV-1);
+- nei «Limiti noti» ho corretto la riga che diceva che l'applicazione si apre solo dal tuo computer, perché ora c'è il sito pubblicato. Ho anche aggiunto che il sito va prolungato ogni mese e ricaricato dopo ogni modifica.
+
+## Regole che propongo di aggiungere a CLAUDE.md
+
+**A. Una nuova sezione «Interfaccia»**, dopo «Dove si trovano le cose». Raccoglie le regole che hai accettato in tutte le prove, comprese quelle di fine ottobre che non erano ancora scritte in CLAUDE.md:
+
+```markdown
+## Interfaccia (regole accettate dopo le prove)
+- In ogni schermata tranne la pagina iniziale c'è in alto il bottone «← …»
+  per tornare alla pagina precedente; le pagine con un modulo piccolo lo
+  mostrano al centro.
+- Le caselle di testo non mostrano i suggerimenti del browser.
+- Ogni richiesta di conferma, e ogni avviso che chiede se proseguire, compare
+  in una finestra in primo piano (pop-up) sopra la pagina da cui si arriva;
+  i messaggi di esito (verdi e rossi) restano in alto nella pagina.
+- Ogni casella della password ha il bottone «Mostra».
+- Nelle esportazioni (PDF) i dati vuoti non compaiono.
+```
+
+**B. Tre nuove regole per lo sviluppo** (12, 13 e 14):
+
+```markdown
+12. Modifiche chieste dopo le prove: quando l'utente o la professoressa
+    chiedono di cambiare l'interfaccia, Claude applica la modifica anche se
+    è diversa dai mockup, senza modificare i mockup; la scrive come test
+    UI-n in test-accettazione.md, indicando chi l'ha chiesta, e annota in
+    stato-sviluppo.md le differenze rispetto ai mockup.
+13. Controllo visivo: per le modifiche che si vedono (schermate, PDF, Excel),
+    oltre ai test automatici Claude guarda il risultato (immagini delle
+    pagine, anteprima del PDF) prima di dire che il lavoro è finito.
+14. Sito pubblicato: alla fine di ogni richiesta Claude ricorda che il sito su
+    PythonAnywhere non si aggiorna da solo e dà i passi per caricare la nuova
+    versione.
+```
+
+Queste regole vengono da quello che ha funzionato. Per esempio, guardando l'anteprima del PDF ho visto che occupava troppe pagine e l'ho reso più compatto, cosa che i test da soli non avrebbero notato.
+
+Le aggiungo a CLAUDE.md solo se mi dai l'OK. Puoi anche dirmi di cambiarle o di toglierne qualcuna.
+
+</details>
+
+---
+
+## Prompt 3 — 12:46:11 · claude-opus-5-5
+
+```text
+Ci sono altre modifiche da fare. Per queste i requisiti sono cambiati quindi assicurati di rileggerli bene.
+
+<pasted_content id="371f">
+1. Catalogo completo: ogni utente deve poter vedere l'elenco di tutti i
+   libri della collezione, con le stesse funzioni dei libri selezionati
+   (ordinamento, paginazione, esportazione, dettaglio).
+2. Libro in evidenza: non lo sceglie più l'amministratore. A ogni visita
+   della pagina iniziale viene scelto a caso tra alcuni libri con valori
+   interessanti: il più vecchio, quello con l'edizione più alta, quello
+   usato per più anni accademici.
+</pasted_content id="371f">
+
+3. Autore nuovo durante l'inserimento di un libro: mentre inserisce o
+   modifica un libro, il contributore può aggiungere un autore che non è
+   ancora presente, senza uscire dal modulo del libro. L'autore deve
+   essere corretto come quando lo si inserisce da solo, e finisce nella
+   stessa richiesta del libro.
+4. Esiti delle richieste separati: in "Le mie richieste" restano solo le
+   richieste in attesa. Le richieste concluse (approvate o rifiutate, con
+   l'eventuale messaggio) vanno in una pagina separata, "Esiti delle
+   richieste", da cui il contributore può ancora eliminarle.
+
+Applica le modifiche.
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_featured.py` (+179 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_new_author.py` (+362 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_requests.py` (+152 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_tests.py` (+417 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\screens2.py` (+55 / -0 righe)
+- `codice\clid\catalog.py` (+5 / -4 righe)
+- `codice\tests\test_books.py` (+8 / -4 righe)
+- `codice\tests\test_browser.py` (+54 / -6 righe)
+- `documentazione\test-accettazione.md` (+87 / -40 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Rileggo prima i requisiti aggiornati e controllo cosa è cambiato nei file dall'ultima volta.
+
+Il codice e i documenti sono cambiati dopo l'ultimo commit. Guardo cosa è cambiato, cominciando dai requisiti.
+
+I requisiti sono stati rinumerati (RF-05 «Vedere tutti i libri» nuovo, RF-15 autore nuovo, RF-29/RF-31 separati, RF-27 tolto). Vedo cosa è cambiato nel codice e nei test.
+
+Nel codice sono stati solo rinumerati i riferimenti ai requisiti. Guardo i test, il documento dei test di accettazione, lo stato dello sviluppo e i mockup.
+
+Lo stato dello sviluppo è già allineato alla nuova numerazione e elenca cosa manca. Ora rileggo per intero i requisiti, come chiedi.
+
+Ho riletto i requisiti per intero. Ora vedo come sono cambiate le descrizioni dei mockup (anche loro sono state modificate).
+
+I mockup sono stati solo rinumerati. Guardo come è stato aggiornato il documento dei test di accettazione.
+
+Leggo le parti del documento dei test che toccano queste modifiche.
+
+Ora il class diagram (non è cambiato, ma mi serve per autori e richieste) e il codice attuale di libri, richieste, catalogo e pagina iniziale.
+
+Faccio girare i test attuali per partire da una base sicura, e intanto leggo il resto del codice coinvolto.
+
+Aggiorno i test che citano i messaggi dell'amministratore, le voci del menu, UI-2 e UI-5.
+
+I test di accettazione sono scritti. Passo al codice, cominciando dal libro in evidenza. Leggo le parti che restano da vedere.
+
+Applico le modifiche per il libro in evidenza (scelta a caso, niente più «Metti in evidenza»).
+
+Ora il menu («Tutti i libri», «Esiti delle richieste») e la separazione delle richieste concluse in una pagina a sé.
+
+Correggo gli ultimi due testi che rimandavano ancora a «Le mie richieste» per gli esiti.
+
+Il menu e le due pagine delle richieste sono fatti. Ora la parte più grande, l'autore nuovo durante l'inserimento o la modifica di un libro (RF-15). Controllo due dettagli.
+
+Scrivo le modifiche per l'autore nuovo: controllo dei dati, richiesta, approvazione, finestra nel modulo.
+
+Le modifiche sono applicate. Faccio girare i test esistenti (esclusi quelli nel browser) per vedere cosa va aggiornato.
+
+Gli 11 fallimenti sono tutti attesi: sono i test dei comportamenti che i nuovi requisiti cambiano. Li aggiorno e aggiungo quelli nuovi. Leggo i test coinvolti.
+
+Scrivo un unico script che aggiorna i test esistenti e aggiunge quelli nuovi.
+
+The shell turned `\b` into a control character. I fix that line with the editor, which doesn't have this problem.
+
+Tutti i 170 test (esclusi quelli nel browser) passano. Aggiungo il test nel browser per la finestra «Nuovo autore».
+
+The page's security rules block `wait_for_function` in the test (it is not a problem in the application). I wait for the window to close in another way.
+
+Tutti i 21 test nel browser passano (7 test × Edge, Chrome, Firefox). Ora controllo a occhio le schermate nuove con degli screenshot.
+
+Tutti i 191 test passano. Aggiorno gli esiti nel documento dei test di accettazione.
+
+Aggiorno le mie note di progetto con le scelte fatte in questa iterazione.
+
+Ho applicato le quattro modifiche, tenendo conto dei requisiti rinumerati. Ho anche tolto «Metti in evidenza», perché il requisito ex RF-27 è stato eliminato. Tutti i test automatici passano: 191, compresi quelli che girano in Edge, Chrome e Firefox, nessuno saltato. Ho anche controllato a occhio le schermate nuove.
+
+## Cosa ho fatto
+
+**1. Tutti i libri (RF-05).** Nel menu in alto c'è **«Tutti i libri»**, per tutti, anche senza accesso. Nella pagina iniziale, sotto i numeri della collezione, c'è il bottone **«Vedi tutti i libri»**. Si apre la pagina dei libri selezionati con tutti i 14 libri, con ordinamento, pagine, esportazione e dettaglio.
+
+**2. Libro in evidenza (RF-02).** A ogni visita della pagina iniziale viene scelto a caso tra:
+- i libri più vecchi;
+- i libri con l'edizione più alta;
+- i libri usati per più anni accademici.
+
+Sotto «Libro in evidenza» compare il motivo, per esempio «è il libro più vecchio della collezione (1968)». Con i dati di esempio i candidati sono «The Art of Computer Programming», «Basi di dati», «Computer Organization and Design» e «Reti di calcolatori».
+
+**3. Autore nuovo nel modulo del libro (RF-13, RF-14, RF-15).**
+- Sotto gli autori c'è **«+ Nuovo autore»**, che apre una finestra con cognome, nome e data di nascita.
+- L'autore viene controllato come quando lo si inserisce da «Gestione Dati»: errori, omonimi senza data, data futura, avviso «autore simile» con «Prosegui».
+- Se va bene, compare negli autori con «· nuovo» e il resto del modulo non si perde.
+- Viene inserito solo quando l'amministratore approva la richiesta del libro. In quel momento è ricontrollato: se nel frattempo è diventato non corretto, la richiesta non si approva e resta in attesa.
+
+**4. Esiti delle richieste (RF-29, RF-31, RF-32).** «Le mie richieste» mostra solo quelle in attesa. Le concluse, con l'esito, l'eventuale messaggio e il bottone «Elimina», sono in una nuova pagina **«Esiti delle richieste»**, con la sua voce nel menu. Anche i messaggi dell'amministratore ora dicono che il contributore vedrà l'esito in «Esiti delle richieste».
+
+**Test di accettazione:** in `documentazione/test-accettazione.md` ho aggiunto RF-02.2, RF-05.1, RF-05.2, RF-15.1–RF-15.5 e RF-31.1. Ho aggiornato i test che cambiavano: RF-01, RF-02.1, RF-04.2, RF-29, RF-32, RF-34, RF-35, UI-2 e UI-5. Ho tolto quello di «Metti in evidenza».
+
+## Scelte mie (i requisiti non le dicono)
+
+- **Libri a pari merito:** se più libri hanno lo stesso valore (per esempio tre libri alla 5ª edizione), entrano tutti tra i candidati.
+- **Libri mai usati:** se nessun libro è mai stato usato in un anno accademico, il gruppo «usati per più anni» resta vuoto.
+- **Più autori nuovi nello stesso libro:** vengono controllati anche tra loro, perché non si possono aggiungere due omonimi senza data.
+
+## Come provarla
+
+**Test automatici** (deve comparire «191 passed»):
+```powershell
+cd codice
+python -m pytest
+```
+
+**Prova a mano:**
+```powershell
+cd codice
+python initialize.py
+python start.py
+```
+Rispondi `s` ai dati di esempio, apri http://127.0.0.1:5000 e segui i test RF-02.1, RF-05.1, RF-15.1–15.3, RF-29.1 e RF-31.1. Per vedere cambiare il libro in evidenza, ricarica la pagina iniziale con F5.
+
+## Cosa resta da fare
+
+- **Sito pubblicato:** il sito su PythonAnywhere ha ancora la versione vecchia. Per aggiornarlo: rifai lo zip, caricalo, nella console `unzip -o CLID-codice.zip`, poi **Reload**. Il database non va ricreato.
+- **Mockup:** il mockup 10 mostra in un'unica pagina sia le richieste in attesa sia quelle concluse. Ora sono due pagine, come dicono i nuovi requisiti. Non ho toccato i mockup, perché i documenti in `Input/` non si modificano.
+- **Stato dello sviluppo:** lo aggiorno quando accetti il lavoro.
+- **CLAUDE.md:** la mia proposta di regole della volta scorsa aspetta ancora il tuo OK.
+
+</details>
+
+---
+
+## Prompt 4 — 13:23:32 · claude-opus-5-5
+
+```text
+[immagine allegata]
+[immagine allegata]
+[immagine allegata]
+Vorrei modificassi alcune delle nuove funzioni. Le scritte sotto "+Nuovo Autore" che spiegano devi cancellarle. Non servono. Sotto il libro evidenza non scrivere "Scelto a caso tra i libri più interessanti: ", scrivi direttamente il motivo per cui è li, per esempio "Il libro più vecchio della collezione (1968).". Rimuovi il bottone "vedi tutti i libri" sopra il libro in evidenza, c'è gia il bottone "tutti i libri" sopra. Inoltre le richieste devono stare in unico tab, che una volta aperto si divide in due sezioni, proprio come il tab "Gestione Dati".
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_code3.py` (+108 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_doc3.py` (+54 / -0 righe)
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_tests3.py` (+96 / -0 righe)
+- `codice\tests\test_interface.py` (+2 / -1 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Prima aggiorno i test di accettazione, poi il codice. Guardo com'è fatta la pagina «Gestione Dati», per costruire le schede delle richieste allo stesso modo.
+
+Scrivo prima nei test di accettazione il nuovo comportamento atteso.
+
+Ora il codice: tolgo la spiegazione sotto «+ Nuovo autore» e il bottone «Vedi tutti i libri», scrivo solo il motivo del libro in evidenza e riunisco le richieste in un'unica voce con due schede.
+
+Ora aggiorno i test automatici. Leggo le parti da cambiare.
+
+The UI-5 check looks for that text in the page's HTML code, where it is split across tags: I use the "Esiti" tab marked as active instead.
+
+Tutti i 191 test passano. Accorcio la riga del test che è diventata troppo lunga e faccio gli screenshot di controllo.
+
+Le schermate sono come chiesto. Aggiorno le mie note: oltre alle scelte di questa iterazione, mi segno la tua preferenza per pagine essenziali e voci del menu raggruppate in schede.
+
+Ho fatto le quattro correzioni. Tutti i 191 test automatici passano, compresi quelli in Edge, Chrome e Firefox, e ho controllato le schermate con degli screenshot.
+
+## Cosa ho cambiato
+
+1. **«+ Nuovo autore»**: sotto il bottone non c'è più la spiegazione.
+2. **Libro in evidenza**: sotto «Libro in evidenza» c'è solo il motivo, per esempio «Il libro più vecchio della collezione (1968).». Se i motivi sono due compaiono uno dopo l'altro, per esempio «Tra i libri con l'edizione più alta (5ª). Il libro usato per più anni accademici (8).».
+3. **«Vedi tutti i libri»**: tolto dalla pagina iniziale; resta la voce «Tutti i libri» nel menu.
+4. **Richieste**: nel menu c'è una sola voce, **«Le mie richieste»**, che si apre con due schede come «Gestione Dati»:
+   - **«In attesa»**: le richieste in attesa, con «Ritira»;
+   - **«Esiti»**: le richieste approvate o rifiutate, con l'eventuale messaggio e «Elimina».
+
+   Dopo «Elimina» si resta nella scheda «Esiti». Anche i messaggi dell'amministratore dicono di nuovo che il contributore vedrà l'esito in «Le mie richieste».
+
+In `documentazione/test-accettazione.md` ho aggiornato RF-01.1, RF-02.1, RF-05.1, RF-15.1, RF-29.1, RF-31.1, RF-32.1, RF-34, RF-35, UI-2 e UI-5. Ho aggiunto controlli automatici per ognuna delle quattro correzioni.
+
+## Come provarla
+
+Test automatici (deve comparire «191 passed»):
+```powershell
+cd codice
+python -m pytest
+```
+
+Prova a mano:
+```powershell
+cd codice
+python initialize.py
+python start.py
+```
+Rispondi `s` ai dati di esempio e apri http://127.0.0.1:5000.
+
+## Cosa resta da fare
+
+- **Sito pubblicato:** il sito su PythonAnywhere va ancora aggiornato. Rifai lo zip, caricalo, nella console `unzip -o CLID-codice.zip`, poi **Reload**.
+- **Stato dello sviluppo e CLAUDE.md:** quando accetti il lavoro aggiorno `stato-sviluppo.md`. La proposta di regole per CLAUDE.md aspetta ancora il tuo OK.
+
+</details>
+
+---
+
+## Prompt 5 — 13:32:11 · claude-opus-5-5
+
+```text
+Accetto il lavoro.
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\edit_stato.py` (+55 / -0 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Aggiorno lo stato dello sviluppo (regola 9).
+
+Ho aggiornato `documentazione/stato-sviluppo.md`:
+- tutti i requisiti (RF-01…RF-43, RT-01…RT-04, RNF-01, RNF-02) risultano sviluppati e accettati;
+- nella tabella ci sono le nuove funzioni: «Tutti i libri», il libro in evidenza scelto a caso, «+ Nuovo autore» e «Le mie richieste» con le schede «In attesa» ed «Esiti»;
+- ho tolto la riga del vecchio «Metti in evidenza»;
+- ho aggiunto le tue ultime correzioni all'interfaccia e la differenza dal mockup 10;
+- tra le scelte confermate ci sono le regole del libro in evidenza e degli autori nuovi.
+
+## Regole che propongo di aggiungere a CLAUDE.md
+
+Questa proposta sostituisce quella della volta scorsa e aggiunge quello che abbiamo imparato in queste due richieste.
+
+**A. Una nuova sezione «Interfaccia»**, dopo «Dove si trovano le cose»:
+
+```markdown
+## Interfaccia (regole accettate dopo le prove)
+- In ogni schermata tranne la pagina iniziale c'è in alto il bottone «← …»
+  per tornare alla pagina precedente; le pagine con un modulo piccolo lo
+  mostrano al centro.
+- Le caselle di testo non mostrano i suggerimenti del browser.
+- Ogni richiesta di conferma, e ogni avviso che chiede se proseguire, compare
+  in una finestra in primo piano (pop-up) sopra la pagina da cui si arriva;
+  i messaggi di esito (verdi e rossi) restano in alto nella pagina.
+- Ogni casella della password ha il bottone «Mostra».
+- Nelle esportazioni (PDF) i dati vuoti non compaiono.
+- Schermate essenziali: niente testi di spiegazione sotto campi e bottoni,
+  niente bottoni doppi per cose già raggiungibili dal menu.
+- Le pagine collegate stanno sotto un'unica voce del menu, divise in schede
+  (come «Gestione Dati» e «Le mie richieste»).
+```
+
+**B. Nuove regole per lo sviluppo** (da 12 a 15):
+
+```markdown
+12. Modifiche chieste dopo le prove: quando l'utente o la professoressa
+    chiedono di cambiare l'interfaccia, Claude applica la modifica anche se
+    è diversa dai mockup, senza modificare i mockup; la scrive nei test di
+    accettazione e annota in stato-sviluppo.md le differenze dai mockup.
+13. Requisiti cambiati: quando requisiti.md cambia, Claude lo rilegge per
+    intero e lo confronta con la versione precedente (git), per trovare
+    anche i requisiti tolti o rinumerati; aggiorna i test di accettazione e
+    toglie dal codice le funzioni che i requisiti non chiedono più.
+14. Controllo visivo: per le modifiche che si vedono (schermate, PDF, Excel),
+    oltre ai test automatici Claude guarda il risultato (immagini delle
+    pagine, anteprima del PDF) prima di dire che il lavoro è finito.
+15. Sito pubblicato: alla fine di ogni richiesta Claude ricorda che il sito su
+    PythonAnywhere non si aggiorna da solo e dà i passi per caricare la nuova
+    versione.
+```
+
+Le aggiungo a CLAUDE.md solo se mi dai l'OK. Puoi anche dirmi di cambiarle o di toglierne qualcuna.
+
+Ricorda infine che il sito su PythonAnywhere ha ancora la versione vecchia. Per aggiornarlo:
+1. rifai lo zip del codice e caricalo;
+2. nella console scrivi `unzip -o CLID-codice.zip`;
+3. premi **Reload**.
+
+Il database non va ricreato.
+
+</details>
+
+---
+
+## Prompt 6 — 13:39:05 · claude-opus-5-5
+
+```text
+dimmi passo passo cosa fare per aggiornare python anywhere
+```
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Rileggo le istruzioni di pubblicazione nel README, così i passi corrispondono a come è stato installato il sito.
+
+Controllo due cose prima di darti i passi: che il database non finisca nello zip (altrimenti sovrascriverebbe quello del sito) e se sono cambiate le librerie da installare.
+
+Puoi aggiornare il sito senza toccare il database: lo zip contiene solo il codice, e i dati salvati sul sito restano come sono. L'ultimo commit («Correzioni della prof: catalogo, libro in evidenza, contributori») contiene già tutte le modifiche e le librerie da installare non sono cambiate, quindi bastano questi passi.
+
+### 1. Crea lo zip sul computer
+In VS Code apri il terminale (menu **Terminale → Nuovo terminale**). Deve essere nella cartella del progetto `CollezioneLibri-Tirocinio`: se la riga finisce con `\codice>`, scrivi prima `cd ..`. Poi scrivi:
+```powershell
+git archive --format=zip -o "$([Environment]::GetFolderPath('Desktop'))\CLID-codice.zip" HEAD codice
+```
+Sul Desktop compare (o viene sostituito) il file `CLID-codice.zip`.
+
+### 2. Carica lo zip su PythonAnywhere
+1. Entra su https://www.pythonanywhere.com e apri la scheda **Files**.
+2. Nella cartella principale (`/home/TUO-USERNAME`) c'è ancora il vecchio `CLID-codice.zip`: cancellalo con l'icona del cestino accanto al nome.
+3. Premi **Upload a file** e scegli il nuovo `CLID-codice.zip` dal Desktop.
+
+### 3. Estrai il codice
+1. Apri la scheda **Consoles** e clicca **Bash** (va bene anche una console Bash già aperta).
+2. Scrivi questi due comandi, uno alla volta, premendo Invio dopo ciascuno:
+   ```bash
+   cd ~
+   unzip -o CLID-codice.zip
+   ```
+   Il secondo comando sostituisce i file del codice senza chiedere conferma. Scorreranno molte righe che iniziano con `inflating:`: è normale.
+
+**Non** eseguire `initialize.py`: serve solo alla prima installazione.
+
+### 4. Riavvia il sito
+1. Apri la scheda **Web**.
+2. Premi il bottone verde **Reload TUO-USERNAME.pythonanywhere.com**.
+3. Nella stessa pagina, se vuoi, premi anche **Run until 1 month from today**, così il sito resta acceso un altro mese.
+
+### 5. Controlla che funzioni
+1. Apri `https://TUO-USERNAME.pythonanywhere.com` e premi **Ctrl+F5**. Serve perché il browser carichi la versione nuova della grafica e dei bottoni: senza, potrebbe non comparire «+ Nuovo autore».
+2. Controlla che:
+   - nel menu ci sia **«Tutti i libri»**;
+   - sotto «Libro in evidenza» ci sia solo il motivo, e che ricaricando la pagina il libro possa cambiare;
+   - entrando come contributore, «Le mie richieste» abbia le schede **«In attesa»** ed **«Esiti»**;
+   - in «+ Inserisci libro», sotto gli autori, ci sia **«+ Nuovo autore»**.
+
+Se qualcosa non va, nella scheda **Web** apri il link **Error log**: copiami le ultime righe e lo sistemo io.
+
+</details>
+
+---
+
+## Prompt 7 — 13:40:43 · claude-opus-5-5
+
+```text
+[immagine allegata]
+```
+
+**File modificati da Claude:**
+- `README.md` (+7 / -4 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Il messaggio dice che il file `CLID-codice.zip` sul sito non è uno zip valido: o è vuoto, o è arrivato incompleto. Controllo lo zip che hai sul Desktop.
+
+Lo zip ha un solo elemento, quindi il comando non va ancora bene. Vedo cosa contiene.
+
+Nel repository il codice c'è tutto (80 file nell'ultimo commit). Il problema sta nel comando eseguito da PowerShell: lo verifico.
+
+Ho rifatto lo zip e ora è corretto. Lo zip che avevi caricato era vuoto (0 byte): il comando era stato lanciato dalla cartella `codice` e in quel caso non trova niente da mettere nello zip.
+
+Sul sito non è cambiato niente: il comando `unzip` si è fermato prima di estrarre, quindi codice e dati sono come prima.
+
+Ho anche corretto il comando nel README, così funziona da qualunque cartella. Lo zip nuovo sul Desktop contiene 80 file (circa 145 KB), con l'ultima versione del codice e senza il database.
+
+### Passi da rifare su PythonAnywhere
+
+1. **Files**: cancella il `CLID-codice.zip` vuoto con l'icona del cestino.
+2. **Files** → **Upload a file**: carica il nuovo `CLID-codice.zip` dal Desktop. Nell'elenco deve risultare di circa 145 KB, non 0.
+3. **Consoles** → la tua console **Bash**, uno alla volta:
+   ```bash
+   cd ~
+   unzip -o CLID-codice.zip
+   ```
+   Questa volta scorreranno molte righe che iniziano con `inflating: codice/...`.
+4. **Web** → bottone verde **Reload**.
+5. Apri il sito e premi **Ctrl+F5**. Controlla che nel menu ci sia «Tutti i libri», e da contributore «Le mie richieste» con le schede «In attesa» ed «Esiti».
+
+La correzione al README va salvata con il tuo prossimo commit.
+
+</details>
+
+---
+
+## Prompt 8 — 16:13:25 · claude-opus-5-5
+
+```text
+Vorrei che aggiungessi come abbiamo fatto con autore la possibilità di inserire nuovi parametri sempre quando si aggiunge un libro. In particolare donatori,locazioni e editori. Prima di farlo però ti chiedo: bisogna cambiare i requisiti?
+```
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Sì, i requisiti vanno cambiati. Oggi RF-13 e RF-14 dicono che editore, donatore e locazione sono «scelti tra quelli presenti», e solo per gli autori aggiungono «possono essere anche nuovi». RF-15 parla soltanto di autori. Senza modifiche, la nuova funzione andrebbe contro i requisiti.
+
+Per la regola 1 di CLAUDE.md io non modifico `requisiti.md`. Ti propongo il testo, così puoi copiarlo; il class diagram non va toccato.
+
+**RF-13 e RF-14**: alla fine della prima frase, al posto di «gli autori possono essere anche nuovi»:
+> …scelti tra quelli presenti; autori, editore, donatore e locazione possono essere anche nuovi.
+
+**RF-15**: suggerisco di allargare questo requisito invece di aggiungerne uno nuovo, così la numerazione non cambia di nuovo.
+> **RF-15 Aggiungere dati nuovi a un libro**
+> Mentre chiede di inserire o modificare un libro, un contributore può aggiungere un autore, un editore, un donatore o una locazione che non è presente, senza interrompere l'inserimento o la modifica del libro. Se i dati sono corretti, il nuovo dato diventa uno degli autori, l'editore, il donatore o la locazione del libro; altrimenti l'applicazione rifiuta l'aggiunta e chiede di correggere i dati. Se esiste un autore simile, o un editore o un donatore con un nome simile, l'applicazione lo segnala e chiede se proseguire. Il nuovo dato fa parte della stessa richiesta in attesa del libro e viene inserito solo se la richiesta è approvata.
+
+Per la locazione non c'è l'avviso «nome simile», come quando la si inserisce da «Gestione Dati» (RF-26). Se vuoi l'avviso anche lì, bisogna aggiungerlo sia in RF-15 sia in RF-26.
+
+Nel file LEGGIMI dei mockup cambierebbe solo il nome di RF-15 nella tabella dei requisiti. Tocca a te, perché anche quello è in `Input/`.
+
+Quando i requisiti sono aggiornati, dimmelo: li rileggo, scrivo i test di accettazione e poi sviluppo la funzione. Se preferisci che faccia io queste modifiche ai requisiti, chiedimelo esplicitamente.
+
+</details>
+
+---
+
+## Prompt 9 — 16:15:28 · claude-opus-5-5
+
+```text
+modifica tu i requisiti.ti do il consenso. una volta fatto rigenera il pdf. ricorda principio kiss e text only. si vorrei l'avviso anche per la locazione. aspetta per sviluppare la funzione.
+```
+
+**File modificati da Claude:**
+- `C:\Users\andre\AppData\Local\Temp\claude\c--Users-andre-OneDrive-Desktop-CollezioneLibri-Tirocinio\07191c6c-d223-449c-b61a-e2d46bfb3357\scratchpad\requisiti_pdf.py` (+74 / -4 righe)
+- `documentazione\Input\Requisiti\requisiti.md` (+5 / -5 righe)
+- `documentazione\stato-sviluppo.md` (+3 / -3 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Leggo come è fatta la cartella dei requisiti e come era stato prodotto il PDF, per rigenerarlo nello stesso modo.
+
+Il PDF era stato prodotto stampando una pagina HTML con Microsoft Edge (formato A4, carattere Segoe UI). Guardo com'è impaginato, per rifarlo uguale.
+
+Il PDF ha un'impaginazione semplice: A4, Segoe UI, solo titoli e paragrafi, senza tabelle. Ora modifico i requisiti.
+
+Requisiti modificati. Ora rigenero il PDF. Prima controllo quali elementi di formattazione usa il file, per convertirli tutti.
+
+Il file dello stato era stato modificato nel frattempo: controllo che il riepilogo sia coerente.
+
+Ho modificato i requisiti e rigenerato il PDF. Come mi hai chiesto, non ho ancora sviluppato niente.
+
+**Modifiche in `documentazione/Input/Requisiti/requisiti.md`** (solo testo, niente tabelle):
+- **RF-13 e RF-14**: ora dicono «autori, editore, donatore e locazione possono essere anche nuovi».
+- **RF-15**: si chiama «Aggiungere dati nuovi a un libro». Mentre inserisce o modifica un libro, il contributore può aggiungere un autore, un editore, un donatore o una locazione che non c'è ancora. Il dato nuovo viene controllato; se ce n'è già uno simile, l'applicazione lo segnala e chiede se proseguire, anche per la locazione. Il dato fa parte della stessa richiesta del libro.
+- **RF-26**: inserendo una locazione da «Gestione Dati», l'applicazione segnala se ne esiste già una con un nome simile, come fa già per editori e donatori.
+
+**PDF**: `requisiti.pdf` è rigenerato con lo stesso aspetto di prima (A4, solo testo); ora è di 9 pagine. L'ho controllato pagina per pagina con delle immagini.
+
+**Stato dello sviluppo**: in `stato-sviluppo.md` RF-13, RF-14, RF-15 e RF-26 risultano «da sviluppare».
+
+Due punti da decidere prima di sviluppare:
+1. **RF-27, modificare una locazione**: per editori e donatori l'avviso «nome simile» c'è anche quando si modifica il nome. Vuoi che lo aggiunga anche qui, per coerenza?
+2. **Mockup**: nella tabella di `documentazione/Input/mockup/LEGGIMI.md`, RF-15 si chiama ancora «Aggiungere un autore nuovo a un libro». Posso cambiare solo il nome, se mi dai il permesso, perché anche quel file è tra le fonti che non modifico da solo.
+
+</details>
+
+---
+
+## Prompt 10 — 16:20:03 · claude-opus-5-5
+
+```text
+si modifca la tabella dei mockup. inoltre preparami il prompt per generare questa funzione. te lo manderò in una altra chat che verrà registrata con il registratore
+```
+
+**File modificati da Claude:**
+- `documentazione\Input\mockup\LEGGIMI.md` (+1 / -1 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Modifico la riga di RF-15 nella tabella dei mockup.
+
+Ho cambiato la riga nella tabella di `documentazione/Input/mockup/LEGGIMI.md`: ora è «RF-15 Aggiungere dati nuovi a un libro». Non ho toccato nient'altro del file.
+
+Scritto per: Claude nella nuova chat registrata. È un prompt da incollare così com'è, scritto dal tuo punto di vista, senza indicazioni tecniche (le scelte tecniche spettano a Claude, regola 2).
+
+```text
+Ci sono altre modifiche da fare. I requisiti sono cambiati (RF-13, RF-14, RF-15 e RF-26), quindi rileggili bene prima di cominciare.
+
+1. Dati nuovi durante l'inserimento di un libro: mentre inserisce o modifica un libro, il contributore deve poter aggiungere anche un editore, un donatore o una locazione che non sono ancora presenti, senza uscire dal modulo del libro, come succede già con «+ Nuovo autore». Il dato nuovo deve essere corretto come quando lo si inserisce da «Gestione Dati»; se ne esiste già uno con un nome simile, l'applicazione lo deve segnalare e chiedere se proseguire. Il dato nuovo diventa l'editore, il donatore o la locazione del libro e fa parte della stessa richiesta del libro: viene inserito solo se l'amministratore approva la richiesta.
+
+2. Avviso per le locazioni: quando si inserisce una locazione da «Gestione Dati», se ne esiste già una con un nome simile l'applicazione lo deve segnalare e chiedere se proseguire, come succede già per editori e donatori.
+
+Le schermate devono restare essenziali come per «+ Nuovo autore»: niente testi di spiegazione in più.
+
+Applica le modifiche.
+```
+
+Il prompt non dice niente sulla modifica del nome di una locazione (RF-27), perché non mi hai risposto su quel punto: RF-27 resta senza avviso «nome simile». Se lo vuoi anche lì, dimmelo prima di aprire la nuova chat: va cambiato il requisito e aggiunta una riga al prompt.
+
+Ricordati di fare un commit prima di aprire la nuova chat, così le modifiche di oggi a requisiti, PDF, mockup, stato dello sviluppo e README restano separate dal nuovo lavoro.
+
+</details>
+
+---
+
+## Prompt 11 — 16:21:54 · claude-opus-5-5
+
+```text
+si modifca rf-27 e aggiungilo al prompt.
+```
+
+**File modificati da Claude:**
+- `documentazione\Input\Requisiti\requisiti.md` (+1 / -1 righe)
+- `documentazione\stato-sviluppo.md` (+3 / -3 righe)
+
+<details><summary><b>Risposta di Claude</b></summary>
+
+Il PDF è a posto. Aggiorno lo stato dello sviluppo e le mie note.
+
+Ho modificato RF-27 e rigenerato il PDF. Ora, quando si cambia il nome di una locazione, l'applicazione deve segnalare se ne esiste già un'altra con un nome simile e chiedere se proseguire, come per editori e donatori.
+
+Ho controllato il PDF con un'immagine della pagina. In `stato-sviluppo.md` anche RF-27 risulta «da sviluppare».
+
+Scritto per: Claude nella nuova chat registrata. Il prompt è da incollare così com'è.
+
+```text
+Ci sono altre modifiche da fare. I requisiti sono cambiati (RF-13, RF-14, RF-15, RF-26 e RF-27), quindi rileggili bene prima di cominciare.
+
+1. Dati nuovi durante l'inserimento di un libro: mentre inserisce o modifica un libro, il contributore deve poter aggiungere anche un editore, un donatore o una locazione che non sono ancora presenti, senza uscire dal modulo del libro, come succede già con «+ Nuovo autore». Il dato nuovo deve essere corretto come quando lo si inserisce da «Gestione Dati»; se ne esiste già uno con un nome simile, l'applicazione lo deve segnalare e chiedere se proseguire. Il dato nuovo diventa l'editore, il donatore o la locazione del libro e fa parte della stessa richiesta del libro: viene inserito solo se l'amministratore approva la richiesta.
+
+2. Avviso per le locazioni: quando si inserisce una locazione o se ne cambia il nome da «Gestione Dati», se ne esiste già un'altra con un nome simile l'applicazione lo deve segnalare e chiedere se proseguire, come succede già per editori e donatori.
+
+Le schermate devono restare essenziali come per «+ Nuovo autore»: niente testi di spiegazione in più.
+
+Applica le modifiche.
+```
+
+Prima di aprire la nuova chat fai un commit, così il lavoro di oggi resta separato da quello nuovo.
+
+</details>
+
+---
